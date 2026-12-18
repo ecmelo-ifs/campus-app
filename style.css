@@ -1,120 +1,306 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Campus+</title>
-  <link rel="stylesheet" href="style.css">
+:root {
+  --verde: #0B8F4D;
+  --verde-escuro: #076b39;
+  --azul: #14365C;
+  --amarelo: #FFC93C;
+  --fundo: #f4f6fb;
+  --texto: #1d2433;
+  --cinza: #6b7385;
+}
 
-  <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#0B8F4D">
-  <link rel="icon" href="icon-192.png">
-  <link rel="apple-touch-icon" href="icon-192.png">
-  <meta name="apple-mobile-web-app-title" content="Campus+">
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-</head>
-<body>
+body {
+  font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+  background: var(--fundo);
+  color: var(--texto);
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  padding-bottom: 90px;
+}
 
-    <header class="topo">
-    <p class="ola">Olá, Lana & Kyara 👋</p>
-    <h1>Campus+ <span class="selo-app">modo app</span></h1>
-  </header>
+.topo {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: linear-gradient(135deg, var(--verde), var(--verde-escuro));
+  color: white;
+  padding: calc(16px + env(safe-area-inset-top)) 20px 18px;
+  border-radius: 0 0 22px 22px;
+}
 
-    <main>
-    <section id="inicio" class="tela">
-      <div class="card destaque">
-        <p class="rotulo">Próxima aula</p>
-        <h2>Construção de Sites</h2>
-        <p>🕖 19h00 · Laboratório 2</p>
-      </div>
+.ola {
+  opacity: 0.9;
+  font-size: 0.95rem;
+}
 
-      <h3 class="titulo-secao">Avisos</h3>
-      <article class="card aviso">
-        <span class="etiqueta">Hoje</span>
-        <h4>Entrega do app PWA</h4>
-        <p>Envie o link do GitHub Pages até as 22h.</p>
-      </article>
-      <article class="card aviso">
-        <span class="etiqueta azul">Sexta</span>
-        <h4>Semana de Ciência e Tecnologia</h4>
-        <p>Inscrições abertas na coordenação.</p>
-      </article>
-    </section>
+.topo h1 {
+  font-size: 1.7rem;
+}
 
-        <section id="horario" class="tela">
-      <h2 class="titulo-tela">Horário da semana</h2>
-      <details class="dia" open>
-        <summary>Segunda</summary>
-        <ul>
-          <li><b>14h20</b> Programação </li>
-        </ul>
-      </details>
-      <details class="dia">
-        <summary>Terça</summary>
-        <ul>
-          <li><b>11h50</b> Introdução a informática </li>
-          <li><b>14h20</b> Programação </li>
-        </ul>
-      </details>
-      <details class="dia">
-        <summary>Quarta</summary>
-        <ul>
-          <li><b>11h50</b> Programação </li>
-        </ul>
-      </details>
-      <details class="dia">
-        <summary>Quinta</summary>
-        <ul>
-          <li><b>14h20</b> CS1 </li>
-        </ul>
-      </details>
-      <details class="dia">
-        <summary>Sexta</summary>
-        <ul>
-          <li><b>14h20</b> CS1 </li>
-        </ul>
-      </details>
-    </section>
+.selo-app {
+  display: none;
+  font-size: 0.7rem;
+  background: var(--amarelo);
+  color: var(--texto);
+  padding: 2px 8px;
+  border-radius: 20px;
+  vertical-align: middle;
+}
 
-        <section id="cardapio" class="tela">
-      <h2 class="titulo-tela">Cardápio da semana</h2>
-      <div class="grade-cardapio">
-        <div class="card prato"><span>🍛</span><h4>Seg</h4><p>Arroz, feijão e frango</p></div>
-        <div class="card prato"><span>🍝</span><h4>Ter</h4><p>Macarrão à bolonhesa</p></div>
-        <div class="card prato"><span>🥘</span><h4>Qua</h4><p>Cuscuz com ovo</p></div>
-        <div class="card prato"><span>🍲</span><h4>Qui</h4><p>Sopa de legumes</p></div>
-        <div class="card prato"><span>🍔</span><h4>Sex</h4><p>Hambúrguer caseiro</p></div>
-      </div>
-    </section>
+.tela {
+  display: none;
+  padding: 20px;
+  scroll-margin-top: 140px;
+}
 
-    <section id="perfil" class="tela">
-      <h2 class="titulo-tela">Meu cartão</h2>
-      <div class="carteirinha">
-        <div class="foto">🧑‍🎓</div>
-        <h3>Lana & Kyara</h3>
-        <p>Técnico em Informática</p>
-        <p class="matricula">Matrícula 2026.0001</p>
-      </div>
-    </section>
-  </main>
+.tela:target {
+  display: block;
+}
 
-    <nav class="abas">
-    <a href="#inicio"><span>🏠</span>Início</a>
-    <a href="#horario"><span>🗓️</span>Horário</a>
-    <a href="#cardapio"><span>🍽️</span>Cardápio</a>
-    <a href="#perfil"><span>👤</span>Perfil</a>
-  </nav>
-            <div id="convite" class="convite" hidden>
-            <p><b>📲 Instale o Campus+</b><br>Abra direto da tela inicial, até sem internet.</p>
-            <button id="botao-instalar">Instalar</button>
-            <button id="botao-depois" class="secundario">Agora não</button>
-        </div>
+main:not(:has(.tela:target)) #inicio {
+  display: block;
+}
 
-        <div id="aviso-ios" class="convite" hidden>
-            <p><b>📲 Instale no iPhone:</b> toque em <b>Compartilhar</b> (quadrado com seta ⬆️) e depois em <b>Adicionar à Tela de Início</b>.</p>
-            <button id="botao-fechar-ios" class="secundario">Entendi</button>
-        </div>
+.titulo-tela {
+  margin-bottom: 16px;
+  font-size: 1.4rem;
+}
 
-        <script src="app.js"></script>
-</body>
-</html>
+.titulo-secao {
+  margin: 24px 0 12px;
+  color: var(--cinza);
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.card {
+  background: white;
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: 0 4px 14px rgba(20, 54, 92, 0.08);
+}
+
+.destaque {
+  background: var(--azul);
+  color: white;
+}
+
+.destaque h2 {
+  font-size: 1.4rem;
+  margin: 4px 0;
+}
+
+.rotulo {
+  color: var(--amarelo);
+  font-size: 0.8rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.aviso {
+  margin-bottom: 12px;
+}
+
+.aviso p {
+  color: var(--cinza);
+}
+
+.etiqueta {
+  display: inline-block;
+  background: var(--verde);
+  color: white;
+  font-size: 0.75rem;
+  font-weight: bold;
+  padding: 2px 10px;
+  border-radius: 20px;
+  margin-bottom: 6px;
+}
+
+.etiqueta.azul {
+  background: var(--azul);
+}
+
+.dia {
+  background: white;
+  border-radius: 14px;
+  margin-bottom: 10px;
+  padding: 14px 16px;
+}
+
+.dia summary {
+  font-weight: bold;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+}
+
+.dia summary::-webkit-details-marker {
+  display: none;
+}
+
+.dia summary::after {
+  content: "+";
+  color: var(--verde);
+  font-size: 1.2rem;
+}
+
+.dia[open] summary::after {
+  content: "−";
+}
+
+.dia ul {
+  list-style: none;
+  margin-top: 10px;
+}
+
+.dia li {
+  padding: 6px 0;
+  border-top: 1px solid var(--fundo);
+}
+
+.dia b {
+  color: var(--verde);
+  margin-right: 8px;
+}
+
+.grade-cardapio {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.prato {
+  text-align: center;
+}
+
+.prato span {
+  font-size: 2.2rem;
+}
+
+.prato p {
+  color: var(--cinza);
+  font-size: 0.9rem;
+}
+
+.carteirinha {
+  background: linear-gradient(135deg, var(--verde), var(--azul));
+  color: white;
+  border-radius: 22px;
+  padding: 30px 20px;
+  text-align: center;
+}
+
+.foto {
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  background: white;
+  font-size: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.matricula {
+  margin-top: 10px;
+  font-family: 'Courier New', monospace;
+  opacity: 0.85;
+}
+
+.abas {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  background: white;
+  border-top: 1px solid #e3e6ee;
+  padding-bottom: env(safe-area-inset-bottom);
+  z-index: 10;
+}
+
+.abas a {
+  flex: 1;
+  text-align: center;
+  padding: 10px 0;
+  color: var(--cinza);
+  text-decoration: none;
+  font-size: 0.75rem;
+}
+
+.abas span {
+  display: block;
+  font-size: 1.4rem;
+}
+
+body:has(#inicio:target) .abas a[href="#inicio"],
+body:has(#horario:target) .abas a[href="#horario"],
+body:has(#cardapio:target) .abas a[href="#cardapio"],
+body:has(#perfil:target) .abas a[href="#perfil"],
+body:not(:has(.tela:target)) .abas a[href="#inicio"] {
+  color: var(--verde);
+  font-weight: bold;
+}
+
+.convite {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(80px + env(safe-area-inset-bottom));
+  width: calc(100% - 24px);
+  max-width: 456px;
+  background: var(--azul);
+  color: white;
+  border-radius: 18px;
+  padding: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  z-index: 20;
+}
+
+.convite[hidden] {
+  display: none;
+}
+
+.convite p {
+  flex: 1 1 100%;
+}
+
+.convite button {
+  flex: 1;
+  border: none;
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 1rem;
+  font-weight: bold;
+  background: var(--amarelo);
+  color: var(--texto);
+  cursor: pointer;
+}
+
+.convite button.secundario {
+  background: transparent;
+  color: white;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+}
+
+@media (display-mode: standalone) {
+  .selo-app {
+    display: inline-block;
+  }
+}
